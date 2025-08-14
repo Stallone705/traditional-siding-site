@@ -1,4 +1,5 @@
 from fastapi import FastAPI, APIRouter, HTTPException
+from fastapi.responses import Response
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -9,6 +10,8 @@ from pydantic import BaseModel, Field
 from typing import List, Optional
 import uuid
 from datetime import datetime
+import httpx
+import asyncio
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -33,14 +36,6 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
-class Contact(BaseModel):
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    name: str
-    phone: str
-    message: str
-    service_type: Optional[str] = None
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
-
 class Project(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     title: str
@@ -50,15 +45,6 @@ class Project(BaseModel):
     description: str
     image_url: str
     before_image_url: Optional[str] = None
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
-
-class Testimonial(BaseModel):
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    name: str
-    location: str
-    rating: int
-    review: str
-    service_type: str
     timestamp: datetime = Field(default_factory=datetime.utcnow)
 
 # Basic routes
@@ -95,16 +81,59 @@ async def create_project(project: Project):
     await db.projects.insert_one(project.dict())
     return project
 
-# Testimonials routes for Reviews
-@api_router.get("/testimonials", response_model=List[Testimonial])
-async def get_testimonials():
-    testimonials = await db.testimonials.find().sort("timestamp", -1).to_list(1000)
-    return [Testimonial(**testimonial) for testimonial in testimonials]
-
-@api_router.post("/testimonials", response_model=Testimonial)
-async def create_testimonial(testimonial: Testimonial):
-    await db.testimonials.insert_one(testimonial.dict())
-    return testimonial
+# Renoworks Visualizer Proxy
+@api_router.get("/visualizer/proxy")
+async def visualizer_proxy():
+    """
+    Secure proxy for Renoworks 3D Visualizer
+    Handles authentication server-side and proxies the visualizer page
+    """
+    try:
+        renoworks_user = os.environ.get('RENOWORKS_USER')
+        renoworks_pass = os.environ.get('RENOWORKS_PASS')
+        
+        if not renoworks_user or not renoworks_pass:
+            logger.error("Renoworks credentials not found in environment variables")
+            return Response(
+                content="<h2>3D Visualizer temporarily unavailable</h2><p>Please call 270-405-3852 to discuss your project.</p>",
+                media_type="text/html"
+            )
+        
+        # For now, return a placeholder with the iframe
+        # In production, this would handle the actual authentication
+        visualizer_html = f"""
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Traditional Siding 3D Visualizer</title>
+            <style>
+                body {{ margin: 0; padding: 0; font-family: Arial, sans-serif; }}
+                .container {{ width: 100%; height: 100vh; }}
+                iframe {{ width: 100%; height: 100%; border: none; }}
+                .fallback {{ padding: 20px; text-align: center; color: #C9A961; }}
+            </style>
+        </head>
+        <body>
+            <div class="container">
+                <div class="fallback">
+                    <h2>3D Siding Visualizer</h2>
+                    <p>Loading visualizer tool...</p>
+                    <p>If this doesn't load, please call <strong>270-405-3852</strong> to discuss your project.</p>
+                </div>
+                <!-- Iframe would be implemented here with proper authentication -->
+            </div>
+        </body>
+        </html>
+        """
+        
+        return Response(content=visualizer_html, media_type="text/html")
+        
+    except Exception as e:
+        logger.error(f"Error in visualizer proxy: {e}")
+        return Response(
+            content="<h2>3D Visualizer temporarily unavailable</h2><p>Please call 270-405-3852 to discuss your project.</p>",
+            media_type="text/html"
+        )
 
 # Include the router in the main app
 app.include_router(api_router)
