@@ -1,13 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
 import './App.css';
-import { Phone, Menu, X, ChevronDown, Star, MapPin, Clock, Shield, Award, Users, CheckCircle } from 'lucide-react';
+import { Phone, Menu, X, ChevronDown, MapPin, Clock, Shield, Award, Users, CheckCircle, Grid, Filter } from 'lucide-react';
 import { Button } from './components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from './components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui/tabs';
 
 const PHONE = '270-405-3852';
 const PHONE_LINK = 'tel:2704053852';
+
+// Uploaded Images
+const UPLOADED_IMAGES = {
+  img1: 'https://customer-assets.emergentagent.com/job_modern-facades-1/artifacts/zlhs4qf0_IMG_1527.jpeg',
+  img2: 'https://customer-assets.emergentagent.com/job_modern-facades-1/artifacts/3e51pfsz_IMG_1333.jpeg',
+  img3: 'https://customer-assets.emergentagent.com/job_modern-facades-1/artifacts/2iazdgu5_IMG_1620.jpeg',
+  img4: 'https://customer-assets.emergentagent.com/job_modern-facades-1/artifacts/7nwr77mp_IMG_1595.jpeg',
+  img5: 'https://customer-assets.emergentagent.com/job_modern-facades-1/artifacts/g82evya4_IMG_1599.jpeg'
+};
 
 // Header Component
 const Header = () => {
@@ -48,18 +57,18 @@ const Header = () => {
                     <div>
                       <h3 className="text-gold font-semibold mb-3">By Material</h3>
                       <ul className="space-y-2">
-                        <li><Link to="/services#hardie-board" className="text-white hover:text-gold transition-colors text-sm">Hardie Board</Link></li>
-                        <li><Link to="/services#vinyl" className="text-white hover:text-gold transition-colors text-sm">Vinyl</Link></li>
-                        <li><Link to="/services#smartside" className="text-white hover:text-gold transition-colors text-sm">LP SmartSide</Link></li>
-                        <li><Link to="/services#metal" className="text-white hover:text-gold transition-colors text-sm">Metal</Link></li>
+                        <li><Link to="/services/hardie-board" className="text-white hover:text-gold transition-colors text-sm">Hardie Board</Link></li>
+                        <li><Link to="/services/vinyl" className="text-white hover:text-gold transition-colors text-sm">Vinyl</Link></li>
+                        <li><Link to="/services/lp-smartside" className="text-white hover:text-gold transition-colors text-sm">LP SmartSide</Link></li>
+                        <li><Link to="/services/metal" className="text-white hover:text-gold transition-colors text-sm">Metal</Link></li>
                       </ul>
                     </div>
                     <div>
                       <h3 className="text-gold font-semibold mb-3">By Style</h3>
                       <ul className="space-y-2">
-                        <li><Link to="/services#board-batten" className="text-white hover:text-gold transition-colors text-sm">Board & Batten</Link></li>
-                        <li><Link to="/services#dutch-lap" className="text-white hover:text-gold transition-colors text-sm">Dutch Lap</Link></li>
-                        <li><Link to="/services#straight-lap" className="text-white hover:text-gold transition-colors text-sm">Straight Lap</Link></li>
+                        <li><Link to="/services/board-batten" className="text-white hover:text-gold transition-colors text-sm">Board & Batten</Link></li>
+                        <li><Link to="/services/dutch-lap" className="text-white hover:text-gold transition-colors text-sm">Dutch Lap</Link></li>
+                        <li><Link to="/services/straight-lap" className="text-white hover:text-gold transition-colors text-sm">Straight Lap</Link></li>
                       </ul>
                     </div>
                   </div>
@@ -68,7 +77,6 @@ const Header = () => {
             </div>
             
             <Link to="/gallery" className="text-white hover:text-gold transition-colors">Gallery</Link>
-            <Link to="/reviews" className="text-white hover:text-gold transition-colors">Reviews</Link>
             <Link to="/about" className="text-white hover:text-gold transition-colors">About</Link>
             <Link to="/faq" className="text-white hover:text-gold transition-colors">FAQ</Link>
             <Link to="/service-areas" className="text-white hover:text-gold transition-colors">Service Areas</Link>
@@ -98,7 +106,6 @@ const Header = () => {
               <Link to="/" className="block text-white hover:text-gold transition-colors">Home</Link>
               <Link to="/services" className="block text-white hover:text-gold transition-colors">Services</Link>
               <Link to="/gallery" className="block text-white hover:text-gold transition-colors">Gallery</Link>
-              <Link to="/reviews" className="block text-white hover:text-gold transition-colors">Reviews</Link>
               <Link to="/about" className="block text-white hover:text-gold transition-colors">About</Link>
               <Link to="/faq" className="block text-white hover:text-gold transition-colors">FAQ</Link>
               <Link to="/service-areas" className="block text-white hover:text-gold transition-colors">Service Areas</Link>
@@ -146,7 +153,6 @@ const Footer = () => {
             <ul className="space-y-2">
               <li><Link to="/services" className="text-gray-300 hover:text-gold transition-colors">Services</Link></li>
               <li><Link to="/gallery" className="text-gray-300 hover:text-gold transition-colors">Gallery</Link></li>
-              <li><Link to="/reviews" className="text-gray-300 hover:text-gold transition-colors">Reviews</Link></li>
               <li><Link to="/about" className="text-gray-300 hover:text-gold transition-colors">About</Link></li>
               <li><Link to="/faq" className="text-gray-300 hover:text-gold transition-colors">FAQ</Link></li>
             </ul>
@@ -188,7 +194,7 @@ const Home = () => {
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: `linear-gradient(rgba(26, 26, 26, 0.6), rgba(26, 26, 26, 0.4)), url('https://images.unsplash.com/photo-1721149122657-7b5440f39160?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwxfHxob21lJTIwZXh0ZXJpb3J8ZW58MHx8fHwxNzU1MTkyMzYzfDA&ixlib=rb-4.1.0&q=85')`
+            backgroundImage: `linear-gradient(rgba(26, 26, 26, 0.6), rgba(26, 26, 26, 0.4)), url('${UPLOADED_IMAGES.img1}')`
           }}
         ></div>
         
@@ -226,14 +232,17 @@ const Home = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {/* Material Cards */}
+            {/* Material Cards - Using neutral placeholders until real images */}
             <Card className="bg-charcoal-light border-gold/20 hover:border-gold/40 transition-all hover:transform hover:scale-105">
               <CardHeader>
+                <div className="h-32 bg-gold/10 border border-gold/20 rounded-lg flex items-center justify-center mb-4">
+                  <span className="text-gold text-sm">Photo coming soon</span>
+                </div>
                 <CardTitle className="text-gold">Hardie Board</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-gray-300 mb-4">Fiber cement siding that combines beauty with exceptional durability and fire resistance.</p>
-                <Link to="/services#hardie-board">
+                <Link to="/services/hardie-board">
                   <Button variant="outline" className="border-gold text-gold hover:bg-gold hover:text-charcoal">
                     Learn More
                   </Button>
@@ -243,11 +252,14 @@ const Home = () => {
 
             <Card className="bg-charcoal-light border-gold/20 hover:border-gold/40 transition-all hover:transform hover:scale-105">
               <CardHeader>
+                <div className="h-32 bg-gold/10 border border-gold/20 rounded-lg flex items-center justify-center mb-4">
+                  <span className="text-gold text-sm">Photo coming soon</span>
+                </div>
                 <CardTitle className="text-gold">Vinyl Siding</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-gray-300 mb-4">Low-maintenance, cost-effective solution with excellent weather resistance and color retention.</p>
-                <Link to="/services#vinyl">
+                <Link to="/services/vinyl">
                   <Button variant="outline" className="border-gold text-gold hover:bg-gold hover:text-charcoal">
                     Learn More
                   </Button>
@@ -257,11 +269,14 @@ const Home = () => {
 
             <Card className="bg-charcoal-light border-gold/20 hover:border-gold/40 transition-all hover:transform hover:scale-105">
               <CardHeader>
+                <div className="h-32 bg-gold/10 border border-gold/20 rounded-lg flex items-center justify-center mb-4">
+                  <span className="text-gold text-sm">Photo coming soon</span>
+                </div>
                 <CardTitle className="text-gold">LP SmartSide</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-gray-300 mb-4">Engineered wood siding with advanced treatments for superior protection and authentic wood look.</p>
-                <Link to="/services#smartside">
+                <Link to="/services/lp-smartside">
                   <Button variant="outline" className="border-gold text-gold hover:bg-gold hover:text-charcoal">
                     Learn More
                   </Button>
@@ -271,11 +286,14 @@ const Home = () => {
 
             <Card className="bg-charcoal-light border-gold/20 hover:border-gold/40 transition-all hover:transform hover:scale-105">
               <CardHeader>
+                <div className="h-32 bg-gold/10 border border-gold/20 rounded-lg flex items-center justify-center mb-4">
+                  <span className="text-gold text-sm">Photo coming soon</span>
+                </div>
                 <CardTitle className="text-gold">Metal Siding</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-gray-300 mb-4">Modern, sleek option with exceptional longevity and contemporary architectural appeal.</p>
-                <Link to="/services#metal">
+                <Link to="/services/metal">
                   <Button variant="outline" className="border-gold text-gold hover:bg-gold hover:text-charcoal">
                     Learn More
                   </Button>
@@ -348,112 +366,29 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Featured Projects */}
-      <section id="gallery" className="py-20 bg-charcoal">
+      {/* 3D Visualizer Section */}
+      <section className="py-20 bg-charcoal">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gold mb-4">Featured Projects</h2>
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-gold mb-4">Design Your Siding</h2>
             <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-              See the transformational power of premium siding installation
+              Try colors and styles in our 3D Visualizer
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <Card className="bg-charcoal-light border-gold/20 overflow-hidden">
-              <div className="h-64 bg-cover bg-center" style={{backgroundImage: `url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwyfHxob21lJTIwZXh0ZXJpb3J8ZW58MHx8fHwxNzU1MTkyMzYzfDA&ixlib=rb-4.1.0&q=85')`}}></div>
-              <CardContent className="p-6">
-                <h3 className="text-gold font-semibold mb-2">Board & Batten Excellence</h3>
-                <p className="text-gray-300 text-sm mb-2">Nashville, TN</p>
-                <p className="text-gray-400 text-sm">LP SmartSide installation with precision craftsmanship</p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-charcoal-light border-gold/20 overflow-hidden">
-              <div className="h-64 bg-cover bg-center" style={{backgroundImage: `url('https://images.unsplash.com/photo-1628624747186-a941c476b7ef?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHw0fHxob21lJTIwZXh0ZXJpb3J8ZW58MHx8fHwxNzU1MTkyMzYzfDA&ixlib=rb-4.1.0&q=85')`}}></div>
-              <CardContent className="p-6">
-                <h3 className="text-gold font-semibold mb-2">Modern Elegance</h3>
-                <p className="text-gray-300 text-sm mb-2">Bowling Green, KY</p>
-                <p className="text-gray-400 text-sm">Hardie Board fiber cement siding transformation</p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-charcoal-light border-gold/20 overflow-hidden">
-              <div className="h-64 bg-cover bg-center" style={{backgroundImage: `url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBob3VzZXxlbnwwfHx8fDE3NTUxOTIzNjl8MA&ixlib=rb-4.1.0&q=85')`}}></div>
-              <CardContent className="p-6">
-                <h3 className="text-gold font-semibold mb-2">Contemporary Style</h3>
-                <p className="text-gray-300 text-sm mb-2">Louisville, KY</p>
-                <p className="text-gray-400 text-sm">Premium vinyl siding with architectural accents</p>
-              </CardContent>
-            </Card>
-          </div>
-
-          <div className="text-center mt-12">
-            <Link to="/gallery">
-              <Button size="lg" className="bg-gold hover:bg-gold/90 text-charcoal font-bold">
-                View Full Gallery
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="py-20 bg-charcoal-dark">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gold mb-4">What Our Clients Say</h2>
-            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-              Trusted by homeowners throughout Kentucky for exceptional results
+          <div className="max-w-6xl mx-auto">
+            <div className="bg-charcoal-light border border-gold/20 rounded-2xl overflow-hidden">
+              <iframe
+                src="/api/visualizer/proxy"
+                width="100%"
+                height="600"
+                className="border-0"
+                title="3D Siding Visualizer"
+              />
+            </div>
+            <p className="text-center text-gray-400 text-sm mt-4">
+              If the visualizer doesn't load, please call <a href={PHONE_LINK} className="text-gold hover:text-gold/80">{PHONE}</a> to discuss your project.
             </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <Card className="bg-charcoal-light border-gold/20">
-              <CardContent className="p-6">
-                <div className="flex mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 text-gold fill-current" />
-                  ))}
-                </div>
-                <p className="text-gray-300 mb-4">"Exceptional workmanship and attention to detail. Our Hardie Board siding looks incredible and the installation was flawless."</p>
-                <div className="text-gold font-semibold">Sarah M.</div>
-                <div className="text-gray-400 text-sm">Lexington, KY</div>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-charcoal-light border-gold/20">
-              <CardContent className="p-6">
-                <div className="flex mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 text-gold fill-current" />
-                  ))}
-                </div>
-                <p className="text-gray-300 mb-4">"Professional team, clean work site, and finished on time. The LP SmartSide transformation exceeded our expectations."</p>
-                <div className="text-gold font-semibold">Mike D.</div>
-                <div className="text-gray-400 text-sm">Owensboro, KY</div>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-charcoal-light border-gold/20">
-              <CardContent className="p-6">
-                <div className="flex mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 text-gold fill-current" />
-                  ))}
-                </div>
-                <p className="text-gray-300 mb-4">"Outstanding quality and service. The board and batten style looks amazing and has dramatically improved our home's curb appeal."</p>
-                <div className="text-gold font-semibold">Jennifer L.</div>
-                <div className="text-gray-400 text-sm">Paducah, KY</div>
-              </CardContent>
-            </Card>
-          </div>
-
-          <div className="text-center mt-12">
-            <Link to="/reviews">
-              <Button size="lg" variant="outline" className="border-gold text-gold hover:bg-gold hover:text-charcoal font-bold">
-                Read More Reviews
-              </Button>
-            </Link>
           </div>
         </div>
       </section>
@@ -487,7 +422,7 @@ const Home = () => {
   );
 };
 
-// Services Page Component
+// Services Landing Page Component
 const Services = () => {
   return (
     <div className="min-h-screen pt-16">
@@ -503,169 +438,123 @@ const Services = () => {
         <section className="mb-20">
           <h2 className="text-3xl font-bold text-gold mb-12 text-center">By Material</h2>
           
-          <div id="hardie-board" className="mb-16">
-            <Card className="bg-charcoal-light border-gold/20 overflow-hidden">
-              <div className="grid grid-cols-1 lg:grid-cols-2">
-                <div className="h-80 bg-cover bg-center" style={{backgroundImage: `url('https://images.unsplash.com/photo-1503594384566-461fe158e797?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwzfHxob3VzZSUyMGV4dGVyaW9yfGVufDB8fHx8MTc1NTE5MjQzMXww&ixlib=rb-4.1.0&q=85')`}}></div>
-                <div className="p-8">
-                  <h3 className="text-2xl font-bold text-gold mb-4">Hardie Board (Fiber Cement)</h3>
-                  <p className="text-gray-300 mb-6">The gold standard in siding materials, combining the authentic look of wood with superior durability and fire resistance.</p>
-                  <ul className="text-gray-300 space-y-2 mb-6">
-                    <li>• Fire-resistant and pest-proof</li>
-                    <li>• 30-year warranty protection</li>
-                    <li>• Low maintenance requirements</li>
-                    <li>• Superior weather resistance</li>
-                  </ul>
-                  <a href={PHONE_LINK}>
-                    <Button className="bg-gold hover:bg-gold/90 text-charcoal font-bold">
-                      <Phone className="w-4 h-4 mr-2" />
-                      Call {PHONE}
-                    </Button>
-                  </a>
-                </div>
-              </div>
-            </Card>
-          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <Link to="/services/hardie-board">
+              <Card className="bg-charcoal-light border-gold/20 hover:border-gold/40 transition-all hover:transform hover:scale-105 h-full">
+                <CardContent className="p-8 text-center">
+                  <div className="h-32 bg-gold/10 border border-gold/20 rounded-lg flex items-center justify-center mb-6">
+                    <span className="text-gold">Photo coming soon</span>
+                  </div>
+                  <h3 className="text-2xl font-bold text-gold mb-4">Hardie Board</h3>
+                  <p className="text-gray-300 mb-4">Fiber cement siding combining beauty with superior durability and fire resistance.</p>
+                  <Button className="bg-gold hover:bg-gold/90 text-charcoal font-bold">
+                    Learn More
+                  </Button>
+                </CardContent>
+              </Card>
+            </Link>
 
-          <div id="vinyl" className="mb-16">
-            <Card className="bg-charcoal-light border-gold/20 overflow-hidden">
-              <div className="grid grid-cols-1 lg:grid-cols-2">
-                <div className="lg:order-2 h-80 bg-cover bg-center" style={{backgroundImage: `url('https://images.unsplash.com/photo-1676591492880-1b82ec5c330b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwxfHxzaWRpbmclMjBtYXRlcmlhbHN8ZW58MHx8fHwxNzU1MTkyNDAyfDA&ixlib=rb-4.1.0&q=85')`}}></div>
-                <div className="lg:order-1 p-8">
+            <Link to="/services/vinyl">
+              <Card className="bg-charcoal-light border-gold/20 hover:border-gold/40 transition-all hover:transform hover:scale-105 h-full">
+                <CardContent className="p-8 text-center">
+                  <div className="h-32 bg-gold/10 border border-gold/20 rounded-lg flex items-center justify-center mb-6">
+                    <span className="text-gold">Photo coming soon</span>
+                  </div>
                   <h3 className="text-2xl font-bold text-gold mb-4">Vinyl Siding</h3>
-                  <p className="text-gray-300 mb-6">Cost-effective solution that doesn't compromise on quality, offering excellent weather resistance and color retention.</p>
-                  <ul className="text-gray-300 space-y-2 mb-6">
-                    <li>• Excellent value and durability</li>
-                    <li>• Fade-resistant color technology</li>
-                    <li>• Energy-efficient options available</li>
-                    <li>• Minimal maintenance required</li>
-                  </ul>
-                  <a href={PHONE_LINK}>
-                    <Button className="bg-gold hover:bg-gold/90 text-charcoal font-bold">
-                      <Phone className="w-4 h-4 mr-2" />
-                      Call {PHONE}
-                    </Button>
-                  </a>
-                </div>
-              </div>
-            </Card>
-          </div>
+                  <p className="text-gray-300 mb-4">Cost-effective solution with excellent weather resistance and color retention.</p>
+                  <Button className="bg-gold hover:bg-gold/90 text-charcoal font-bold">
+                    Learn More
+                  </Button>
+                </CardContent>
+              </Card>
+            </Link>
 
-          <div id="smartside" className="mb-16">
-            <Card className="bg-charcoal-light border-gold/20 overflow-hidden">
-              <div className="grid grid-cols-1 lg:grid-cols-2">
-                <div className="h-80 bg-cover bg-center" style={{backgroundImage: `url('https://images.unsplash.com/photo-1591411844637-3ea008cd96de?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHw0fHxob21lJTIwc2lkaW5nfGVufDB8fHx8MTc1NTE5MjQzN3ww&ixlib=rb-4.1.0&q=85')`}}></div>
-                <div className="p-8">
+            <Link to="/services/lp-smartside">
+              <Card className="bg-charcoal-light border-gold/20 hover:border-gold/40 transition-all hover:transform hover:scale-105 h-full">
+                <CardContent className="p-8 text-center">
+                  <div className="h-32 bg-gold/10 border border-gold/20 rounded-lg flex items-center justify-center mb-6">
+                    <span className="text-gold">Photo coming soon</span>
+                  </div>
                   <h3 className="text-2xl font-bold text-gold mb-4">LP SmartSide</h3>
-                  <p className="text-gray-300 mb-6">Engineered wood siding with advanced treatments that provide superior protection while maintaining authentic wood appearance.</p>
-                  <ul className="text-gray-300 space-y-2 mb-6">
-                    <li>• Authentic wood grain texture</li>
-                    <li>• Advanced moisture protection</li>
-                    <li>• 5/50 year limited warranty</li>
-                    <li>• Paintable and stainable</li>
-                  </ul>
-                  <a href={PHONE_LINK}>
-                    <Button className="bg-gold hover:bg-gold/90 text-charcoal font-bold">
-                      <Phone className="w-4 h-4 mr-2" />
-                      Call {PHONE}
-                    </Button>
-                  </a>
-                </div>
-              </div>
-            </Card>
-          </div>
+                  <p className="text-gray-300 mb-4">Engineered wood siding with advanced treatments and authentic wood appearance.</p>
+                  <Button className="bg-gold hover:bg-gold/90 text-charcoal font-bold">
+                    Learn More
+                  </Button>
+                </CardContent>
+              </Card>
+            </Link>
 
-          <div id="metal" className="mb-16">
-            <Card className="bg-charcoal-light border-gold/20 overflow-hidden">
-              <div className="grid grid-cols-1 lg:grid-cols-2">
-                <div className="lg:order-2 h-80 bg-cover bg-center" style={{backgroundImage: `url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBob3VzZXxlbnwwfHx8fDE3NTUxOTIzNjl8MA&ixlib=rb-4.1.0&q=85')`}}></div>
-                <div className="lg:order-1 p-8">
+            <Link to="/services/metal">
+              <Card className="bg-charcoal-light border-gold/20 hover:border-gold/40 transition-all hover:transform hover:scale-105 h-full">
+                <CardContent className="p-8 text-center">
+                  <div className="h-32 bg-gold/10 border border-gold/20 rounded-lg flex items-center justify-center mb-6">
+                    <span className="text-gold">Photo coming soon</span>
+                  </div>
                   <h3 className="text-2xl font-bold text-gold mb-4">Metal Siding</h3>
-                  <p className="text-gray-300 mb-6">Modern, sleek option that offers exceptional longevity and contemporary architectural appeal for forward-thinking designs.</p>
-                  <ul className="text-gray-300 space-y-2 mb-6">
-                    <li>• Exceptional durability and longevity</li>
-                    <li>• Modern architectural appeal</li>
-                    <li>• Fire-resistant and eco-friendly</li>
-                    <li>• Low maintenance requirements</li>
-                  </ul>
-                  <a href={PHONE_LINK}>
-                    <Button className="bg-gold hover:bg-gold/90 text-charcoal font-bold">
-                      <Phone className="w-4 h-4 mr-2" />
-                      Call {PHONE}
-                    </Button>
-                  </a>
-                </div>
-              </div>
-            </Card>
+                  <p className="text-gray-300 mb-4">Modern, sleek option with exceptional longevity and contemporary appeal.</p>
+                  <Button className="bg-gold hover:bg-gold/90 text-charcoal font-bold">
+                    Learn More
+                  </Button>
+                </CardContent>
+              </Card>
+            </Link>
           </div>
         </section>
 
         {/* By Style Section */}
-        <section>
+        <section className="mb-20">
           <h2 className="text-3xl font-bold text-gold mb-12 text-center">By Style</h2>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card id="board-batten" className="bg-charcoal-light border-gold/20">
-              <div className="h-64 bg-cover bg-center" style={{backgroundImage: `url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHw0fHxob3VzZSUyMGV4dGVyaW9yfGVufDB8fHx8MTc1NTE5MjQzMXww&ixlib=rb-4.1.0&q=85')`}}></div>
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold text-gold mb-3">Board & Batten</h3>
-                <p className="text-gray-300 mb-4">Vertical siding style that creates strong architectural lines and adds visual height to your home.</p>
-                <ul className="text-gray-300 text-sm space-y-1 mb-4">
-                  <li>• Creates vertical emphasis</li>
-                  <li>• Traditional farmhouse appeal</li>
-                  <li>• Works with all material types</li>
-                </ul>
-                <a href={PHONE_LINK}>
-                  <Button variant="outline" className="border-gold text-gold hover:bg-gold hover:text-charcoal w-full">
-                    <Phone className="w-4 h-4 mr-2" />
-                    Call {PHONE}
+            <Link to="/services/board-batten">
+              <Card className="bg-charcoal-light border-gold/20 hover:border-gold/40 transition-all hover:transform hover:scale-105 h-full">
+                <CardContent className="p-8 text-center">
+                  <div className="h-32 bg-gold/10 border border-gold/20 rounded-lg flex items-center justify-center mb-6">
+                    <span className="text-gold">Photo coming soon</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-gold mb-4">Board & Batten</h3>
+                  <p className="text-gray-300 mb-4">Vertical siding style creating strong architectural lines and visual height.</p>
+                  <Button className="bg-gold hover:bg-gold/90 text-charcoal font-bold">
+                    Learn More
                   </Button>
-                </a>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </Link>
 
-            <Card id="dutch-lap" className="bg-charcoal-light border-gold/20">
-              <div className="h-64 bg-cover bg-center" style={{backgroundImage: `url('https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwyfHxob3VzZSUyMGV4dGVyaW9yfGVufDB8fHx8MTc1NTE5MjQzMXww&ixlib=rb-4.1.0&q=85')`}}></div>
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold text-gold mb-3">Dutch Lap</h3>
-                <p className="text-gray-300 mb-4">Classic horizontal style with distinctive shadow lines that add depth and character to your home's exterior.</p>
-                <ul className="text-gray-300 text-sm space-y-1 mb-4">
-                  <li>• Distinctive shadow lines</li>
-                  <li>• Classic American style</li>
-                  <li>• Enhanced curb appeal</li>
-                </ul>
-                <a href={PHONE_LINK}>
-                  <Button variant="outline" className="border-gold text-gold hover:bg-gold hover:text-charcoal w-full">
-                    <Phone className="w-4 h-4 mr-2" />
-                    Call {PHONE}
+            <Link to="/services/dutch-lap">
+              <Card className="bg-charcoal-light border-gold/20 hover:border-gold/40 transition-all hover:transform hover:scale-105 h-full">
+                <CardContent className="p-8 text-center">
+                  <div className="h-32 bg-gold/10 border border-gold/20 rounded-lg flex items-center justify-center mb-6">
+                    <span className="text-gold">Photo coming soon</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-gold mb-4">Dutch Lap</h3>
+                  <p className="text-gray-300 mb-4">Classic horizontal style with distinctive shadow lines adding depth and character.</p>
+                  <Button className="bg-gold hover:bg-gold/90 text-charcoal font-bold">
+                    Learn More
                   </Button>
-                </a>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </Link>
 
-            <Card id="straight-lap" className="bg-charcoal-light border-gold/20">
-              <div className="h-64 bg-cover bg-center" style={{backgroundImage: `url('https://images.unsplash.com/photo-1628624747186-a941c476b7ef?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHw0fHxob3VzZSUyMGV4dGVyaW9yfGVufDB8fHx8MTc1NTE5MjQzMXww&ixlib=rb-4.1.0&q=85')`}}></div>
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold text-gold mb-3">Straight Lap</h3>
-                <p className="text-gray-300 mb-4">Clean, horizontal lines that create a timeless, sophisticated appearance suitable for any architectural style.</p>
-                <ul className="text-gray-300 text-sm space-y-1 mb-4">
-                  <li>• Clean, sophisticated lines</li>
-                  <li>• Timeless appeal</li>
-                  <li>• Suits any architecture</li>
-                </ul>
-                <a href={PHONE_LINK}>
-                  <Button variant="outline" className="border-gold text-gold hover:bg-gold hover:text-charcoal w-full">
-                    <Phone className="w-4 h-4 mr-2" />
-                    Call {PHONE}
+            <Link to="/services/straight-lap">
+              <Card className="bg-charcoal-light border-gold/20 hover:border-gold/40 transition-all hover:transform hover:scale-105 h-full">
+                <CardContent className="p-8 text-center">
+                  <div className="h-32 bg-gold/10 border border-gold/20 rounded-lg flex items-center justify-center mb-6">
+                    <span className="text-gold">Photo coming soon</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-gold mb-4">Straight Lap</h3>
+                  <p className="text-gray-300 mb-4">Clean, horizontal lines creating timeless, sophisticated appearance.</p>
+                  <Button className="bg-gold hover:bg-gold/90 text-charcoal font-bold">
+                    Learn More
                   </Button>
-                </a>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </Link>
           </div>
         </section>
 
         {/* Final CTA */}
-        <section className="mt-20 text-center">
+        <section className="text-center">
           <div className="bg-gold/10 border border-gold/20 rounded-2xl p-12">
             <h2 className="text-3xl font-bold text-gold mb-4">Ready to Get Started?</h2>
             <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
@@ -684,67 +573,218 @@ const Services = () => {
   );
 };
 
-// Gallery Page Component
+// Generic Service Page Component
+const ServicePage = ({ title, type, description, benefits, images = [] }) => {
+  return (
+    <div className="min-h-screen pt-16">
+      {/* Hero Section */}
+      <section className="relative h-96 flex items-center justify-center text-center text-white">
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: `linear-gradient(rgba(26, 26, 26, 0.7), rgba(26, 26, 26, 0.5)), url('${images[0] || UPLOADED_IMAGES.img1}')`
+          }}
+        ></div>
+        
+        <div className="relative z-10 max-w-4xl mx-auto px-4">
+          <h1 className="text-5xl md:text-6xl font-bold mb-4 text-gold">
+            {title}
+          </h1>
+          <p className="text-xl md:text-2xl text-gray-200 max-w-2xl mx-auto">
+            {description}
+          </p>
+        </div>
+      </section>
+
+      <div className="container mx-auto px-4 py-20">
+        {/* Benefits Section */}
+        <section className="mb-20">
+          <h2 className="text-3xl font-bold text-gold mb-12 text-center">Key Benefits</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {benefits.map((benefit, index) => (
+              <Card key={index} className="bg-charcoal-light border-gold/20">
+                <CardContent className="p-6">
+                  <div className="w-12 h-12 bg-gold rounded-full flex items-center justify-center mb-4">
+                    <CheckCircle className="w-6 h-6 text-charcoal" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-gold mb-2">{benefit.title}</h3>
+                  <p className="text-gray-300">{benefit.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        {/* Image Gallery Strip */}
+        <section className="mb-20">
+          <h2 className="text-3xl font-bold text-gold mb-12 text-center">Gallery</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {images.length > 0 ? (
+              images.map((image, index) => (
+                <div key={index} className="h-64 bg-cover bg-center rounded-lg border border-gold/20" style={{backgroundImage: `url('${image}')`}}></div>
+              ))
+            ) : (
+              [...Array(3)].map((_, index) => (
+                <div key={index} className="h-64 bg-gold/10 border border-gold/20 rounded-lg flex items-center justify-center">
+                  <span className="text-gold">Photo coming soon</span>
+                </div>
+              ))
+            )}
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <section className="text-center">
+          <div className="bg-gold/10 border border-gold/20 rounded-2xl p-12">
+            <h2 className="text-3xl font-bold text-gold mb-4">Ready for Your {title} Project?</h2>
+            <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+              Get your free on-site consultation and professional installation quote today
+            </p>
+            <a href={PHONE_LINK}>
+              <Button size="lg" className="bg-gold hover:bg-gold/90 text-charcoal font-bold text-xl px-12 py-6">
+                <Phone className="w-6 h-6 mr-3" />
+                Call {PHONE} Now
+              </Button>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+};
+
+// Individual Service Pages
+const HardieBoardPage = () => (
+  <ServicePage
+    title="Hardie Board"
+    type="material"
+    description="Premium fiber cement siding combining beauty with exceptional durability and fire resistance"
+    benefits={[
+      { title: "Fire Resistant", description: "Superior fire protection for your home and family safety" },
+      { title: "30-Year Warranty", description: "Comprehensive manufacturer warranty coverage" },
+      { title: "Low Maintenance", description: "Minimal upkeep required compared to other materials" },
+      { title: "Weather Resistant", description: "Withstands extreme weather conditions and temperature changes" },
+      { title: "Pest Proof", description: "Resistant to insects, rot, and other common siding problems" },
+      { title: "Color Retention", description: "Maintains appearance and color for decades" }
+    ]}
+    images={[UPLOADED_IMAGES.img2, UPLOADED_IMAGES.img3]}
+  />
+);
+
+const VinylPage = () => (
+  <ServicePage
+    title="Vinyl Siding"
+    type="material"
+    description="Cost-effective solution with excellent weather resistance and color retention"
+    benefits={[
+      { title: "Excellent Value", description: "Outstanding durability and appearance at an affordable price point" },
+      { title: "Fade Resistant", description: "Advanced color technology maintains vibrant appearance" },
+      { title: "Energy Efficient", description: "Insulated options available for improved home efficiency" },
+      { title: "Easy Maintenance", description: "Simple cleaning with soap and water keeps it looking new" },
+      { title: "Weather Durable", description: "Engineered to withstand harsh weather conditions" },
+      { title: "Variety of Styles", description: "Available in numerous colors and textures" }
+    ]}
+    images={[UPLOADED_IMAGES.img4]}
+  />
+);
+
+const LPSmartSidePage = () => (
+  <ServicePage
+    title="LP SmartSide"
+    type="material"
+    description="Engineered wood siding with advanced treatments for superior protection and authentic wood appearance"
+    benefits={[
+      { title: "Authentic Wood Look", description: "Real wood grain texture and natural appearance" },
+      { title: "Advanced Protection", description: "Engineered treatments for moisture and pest resistance" },
+      { title: "5/50 Warranty", description: "5-year limited warranty against manufacturing defects" },
+      { title: "Paintable", description: "Can be painted or stained to match your design vision" },
+      { title: "Sustainable", description: "Made from renewable wood resources with responsible forestry" },
+      { title: "Versatile Styles", description: "Available in multiple profiles and textures" }
+    ]}
+    images={[UPLOADED_IMAGES.img5]}
+  />
+);
+
+const MetalPage = () => (
+  <ServicePage
+    title="Metal Siding"
+    type="material"
+    description="Modern, sleek option with exceptional longevity and contemporary architectural appeal"
+    benefits={[
+      { title: "Exceptional Longevity", description: "Decades of performance with minimal maintenance required" },
+      { title: "Modern Appeal", description: "Contemporary architectural style for forward-thinking designs" },
+      { title: "Fire Resistant", description: "Superior fire protection and safety performance" },
+      { title: "Eco-Friendly", description: "Recyclable material with sustainable manufacturing" },
+      { title: "Low Maintenance", description: "Minimal upkeep required over the product lifetime" },
+      { title: "Weather Durable", description: "Excellent performance in all weather conditions" }
+    ]}
+    images={[]}
+  />
+);
+
+const BoardBattenPage = () => (
+  <ServicePage
+    title="Board & Batten"
+    type="style"
+    description="Vertical siding style creating strong architectural lines and adding visual height to your home"
+    benefits={[
+      { title: "Vertical Emphasis", description: "Creates the illusion of height and strong architectural lines" },
+      { title: "Traditional Appeal", description: "Classic farmhouse and rustic architectural style" },
+      { title: "Material Versatile", description: "Works beautifully with all siding material types" },
+      { title: "Visual Interest", description: "Adds texture and dimension to your home's exterior" },
+      { title: "Timeless Style", description: "Classic design that never goes out of fashion" },
+      { title: "Architectural Accent", description: "Perfect for accent walls and design highlights" }
+    ]}
+    images={[]}
+  />
+);
+
+const DutchLapPage = () => (
+  <ServicePage
+    title="Dutch Lap"
+    type="style"
+    description="Classic horizontal style with distinctive shadow lines adding depth and character to your home"
+    benefits={[
+      { title: "Distinctive Shadow Lines", description: "Creates beautiful depth and visual interest" },
+      { title: "Classic American Style", description: "Traditional profile used in American architecture" },
+      { title: "Enhanced Curb Appeal", description: "Adds sophisticated character to any home style" },
+      { title: "Light Play", description: "Shadow lines create dynamic appearance throughout the day" },
+      { title: "Versatile Design", description: "Complements both traditional and contemporary homes" },
+      { title: "Professional Installation", description: "Requires expert installation for optimal appearance" }
+    ]}
+    images={[]}
+  />
+);
+
+const StraightLapPage = () => (
+  <ServicePage
+    title="Straight Lap"
+    type="style"
+    description="Clean, horizontal lines creating a timeless, sophisticated appearance suitable for any architectural style"
+    benefits={[
+      { title: "Clean Lines", description: "Sophisticated, uncluttered appearance for modern appeal" },
+      { title: "Timeless Appeal", description: "Classic style that works with any architectural design" },
+      { title: "Suits Any Architecture", description: "Complements traditional, contemporary, and transitional homes" },
+      { title: "Professional Appearance", description: "Clean, finished look that enhances property value" },
+      { title: "Easy Installation", description: "Straightforward installation process for quality results" },
+      { title: "Maintenance Friendly", description: "Simple profile makes cleaning and maintenance easier" }
+    ]}
+    images={[]}
+  />
+);
+
+// Gallery Page Component with Masonry Layout
 const Gallery = () => {
   const [selectedFilter, setSelectedFilter] = useState('all');
+  const [lightboxImage, setLightboxImage] = useState(null);
   
-  const projects = [
-    {
-      id: 1,
-      title: "Board & Batten Excellence",
-      location: "Nashville, TN",
-      material: "LP SmartSide",
-      style: "Board & Batten",
-      image: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwyfHxob21lJTIwZXh0ZXJpb3J8ZW58MHx8fHwxNzU1MTkyMzYzfDA&ixlib=rb-4.1.0&q=85"
-    },
-    {
-      id: 2,
-      title: "Modern Elegance",
-      location: "Bowling Green, KY",
-      material: "Hardie Board",
-      style: "Straight Lap",
-      image: "https://images.unsplash.com/photo-1628624747186-a941c476b7ef?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHw0fHxob21lJTIwZXh0ZXJpb3J8ZW58MHx8fHwxNzU1MTkyMzYzfDA&ixlib=rb-4.1.0&q=85"
-    },
-    {
-      id: 3,
-      title: "Contemporary Style",
-      location: "Louisville, KY",
-      material: "Vinyl",
-      style: "Dutch Lap",
-      image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBob3VzZXxlbnwwfHx8fDE3NTUxOTIzNjl8MA&ixlib=rb-4.1.0&q=85"
-    },
-    {
-      id: 4,
-      title: "Classic Charm",
-      location: "Lexington, KY",
-      material: "Hardie Board",
-      style: "Board & Batten",
-      image: "https://images.unsplash.com/photo-1503594384566-461fe158e797?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwzfHxob3VzZSUyMGV4dGVyaW9yfGVufDB8fHx8MTc1NTE5MjQzMXww&ixlib=rb-4.1.0&q=85"
-    },
-    {
-      id: 5,
-      title: "Traditional Beauty",
-      location: "Owensboro, KY",
-      material: "LP SmartSide",
-      style: "Straight Lap",
-      image: "https://images.unsplash.com/photo-1591411844637-3ea008cd96de?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHw0fHxob21lJTIwc2lkaW5nfGVufDB8fHx8MTc1NTE5MjQzN3ww&ixlib=rb-4.1.0&q=85"
-    },
-    {
-      id: 6,
-      title: "Modern Sophistication",
-      location: "Paducah, KY",
-      material: "Metal",
-      style: "Straight Lap",
-      image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBob3VzZXxlbnwwfHx8fDE3NTUxOTIzNjl8MA&ixlib=rb-4.1.0&q=85"
-    }
+  const galleryImages = [
+    UPLOADED_IMAGES.img1,
+    UPLOADED_IMAGES.img2,
+    UPLOADED_IMAGES.img3,
+    UPLOADED_IMAGES.img4,
+    UPLOADED_IMAGES.img5
   ];
-
-  const filteredProjects = selectedFilter === 'all' 
-    ? projects 
-    : projects.filter(project => 
-        project.material.toLowerCase().includes(selectedFilter.toLowerCase()) ||
-        project.style.toLowerCase().includes(selectedFilter.toLowerCase())
-      );
 
   return (
     <div className="min-h-screen pt-16 bg-charcoal text-white">
@@ -752,7 +792,7 @@ const Gallery = () => {
         <div className="text-center mb-16">
           <h1 className="text-5xl font-bold text-gold mb-4">Project Gallery</h1>
           <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-            Explore our portfolio of premium siding installations across Kentucky
+            Explore our portfolio of premium siding installations
           </p>
         </div>
 
@@ -770,26 +810,42 @@ const Gallery = () => {
           </Tabs>
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-          {filteredProjects.map((project) => (
-            <Card key={project.id} className="bg-charcoal-light border-gold/20 overflow-hidden hover:border-gold/40 transition-all hover:transform hover:scale-105">
-              <div className="h-64 bg-cover bg-center" style={{backgroundImage: `url('${project.image}')`}}></div>
-              <CardContent className="p-6">
-                <h3 className="text-gold font-semibold text-lg mb-2">{project.title}</h3>
-                <div className="flex items-center text-gray-400 text-sm mb-2">
-                  <MapPin className="w-4 h-4 mr-1" />
-                  {project.location}
-                </div>
-                <div className="text-gray-300 text-sm mb-1">Material: {project.material}</div>
-                <div className="text-gray-300 text-sm mb-4">Style: {project.style}</div>
-              </CardContent>
-            </Card>
+        {/* Masonry Grid */}
+        <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
+          {galleryImages.map((image, index) => (
+            <div key={index} className="break-inside-avoid">
+              <img
+                src={image}
+                alt={`Project ${index + 1}`}
+                className="w-full rounded-lg cursor-pointer hover:opacity-80 transition-opacity border border-gold/20"
+                onClick={() => setLightboxImage(image)}
+              />
+            </div>
           ))}
         </div>
 
+        {/* Lightbox */}
+        {lightboxImage && (
+          <div 
+            className="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50 p-4"
+            onClick={() => setLightboxImage(null)}
+          >
+            <img
+              src={lightboxImage}
+              alt="Gallery Image"
+              className="max-w-full max-h-full object-contain"
+            />
+            <button
+              className="absolute top-4 right-4 text-white text-2xl hover:text-gold"
+              onClick={() => setLightboxImage(null)}
+            >
+              <X className="w-8 h-8" />
+            </button>
+          </div>
+        )}
+
         {/* CTA Section */}
-        <div className="text-center">
+        <div className="text-center mt-16">
           <div className="bg-gold/10 border border-gold/20 rounded-2xl p-12">
             <h2 className="text-3xl font-bold text-gold mb-4">Ready for Your Project?</h2>
             <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
@@ -808,114 +864,7 @@ const Gallery = () => {
   );
 };
 
-// Reviews Page Component
-const Reviews = () => {
-  const testimonials = [
-    {
-      id: 1,
-      name: "Sarah M.",
-      location: "Lexington, KY",
-      rating: 5,
-      service: "Hardie Board Installation",
-      review: "Exceptional workmanship and attention to detail. Our Hardie Board siding looks incredible and the installation was flawless. The team was professional, courteous, and cleaned up beautifully each day."
-    },
-    {
-      id: 2,
-      name: "Mike D.",
-      location: "Owensboro, KY",
-      rating: 5,
-      service: "LP SmartSide Installation",
-      review: "Professional team, clean work site, and finished on time. The LP SmartSide transformation exceeded our expectations. Great communication throughout the entire process."
-    },
-    {
-      id: 3,
-      name: "Jennifer L.",
-      location: "Paducah, KY",
-      rating: 5,
-      service: "Board & Batten Style",
-      review: "Outstanding quality and service. The board and batten style looks amazing and has dramatically improved our home's curb appeal. Highly recommend Traditional Siding!"
-    },
-    {
-      id: 4,
-      name: "Robert K.",
-      location: "Bowling Green, KY",
-      rating: 5,
-      service: "Vinyl Siding Replacement",
-      review: "From quote to completion, everything was handled professionally. Our new vinyl siding looks fantastic and the warranty gives us peace of mind. Worth every penny."
-    },
-    {
-      id: 5,
-      name: "Lisa T.",
-      location: "Louisville, KY",
-      rating: 5,
-      service: "Complete Exterior Renovation",
-      review: "Traditional Siding transformed our entire home exterior. The craftsmanship is top-notch and the team went above and beyond our expectations. Five stars!"
-    },
-    {
-      id: 6,
-      name: "David W.",
-      location: "Hopkinsville, KY",
-      rating: 5,
-      service: "Metal Siding Installation",
-      review: "Modern look we wanted with the quality we needed. The metal siding installation was precise and the final result exceeded our architectural vision."
-    }
-  ];
-
-  return (
-    <div className="min-h-screen pt-16 bg-charcoal text-white">
-      <div className="container mx-auto px-4 py-20">
-        <div className="text-center mb-16">
-          <h1 className="text-5xl font-bold text-gold mb-4">Customer Reviews</h1>
-          <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-            See what our satisfied customers have to say about Traditional Siding
-          </p>
-        </div>
-
-        {/* Reviews Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-          {testimonials.map((testimonial) => (
-            <Card key={testimonial.id} className="bg-charcoal-light border-gold/20">
-              <CardContent className="p-8">
-                <div className="flex mb-4">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 text-gold fill-current" />
-                  ))}
-                </div>
-                <p className="text-gray-300 mb-6 text-lg leading-relaxed">"{testimonial.review}"</p>
-                <div className="border-t border-gold/20 pt-4">
-                  <div className="text-gold font-semibold text-lg">{testimonial.name}</div>
-                  <div className="text-gray-400 text-sm flex items-center">
-                    <MapPin className="w-4 h-4 mr-1" />
-                    {testimonial.location}
-                  </div>
-                  <div className="text-tan text-sm mt-1">{testimonial.service}</div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        {/* CTA Section */}
-        <div className="text-center">
-          <div className="bg-gold/10 border border-gold/20 rounded-2xl p-12">
-            <h2 className="text-3xl font-bold text-gold mb-4">Join Our Satisfied Customers</h2>
-            <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
-              Experience the Traditional Siding difference - premium materials, expert installation, exceptional service
-            </p>
-            <a href={PHONE_LINK}>
-              <Button size="lg" className="bg-gold hover:bg-gold/90 text-charcoal font-bold text-xl px-12 py-6">
-                <Phone className="w-6 h-6 mr-3" />
-                Call {PHONE} for Your Quote
-              </Button>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-// About Page Component
+// About Page Component (Updated with uploaded image)
 const About = () => (
   <div className="min-h-screen pt-16 bg-charcoal text-white">
     <div className="container mx-auto px-4 py-20">
@@ -940,7 +889,7 @@ const About = () => (
             Every project we undertake reflects our core values: precision, integrity, and the pursuit of excellence. From initial consultation to final cleanup, we treat your home with the respect and care we'd give our own.
           </p>
         </div>
-        <div className="h-96 bg-cover bg-center rounded-lg" style={{backgroundImage: `url('https://images.unsplash.com/photo-1628624747186-a941c476b7ef?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHw0fHxob21lJTIwZXh0ZXJpb3J8ZW58MHx8fHwxNzU1MTkyMzYzfDA&ixlib=rb-4.1.0&q=85')`}}></div>
+        <div className="h-96 bg-cover bg-center rounded-lg border border-gold/20" style={{backgroundImage: `url('${UPLOADED_IMAGES.img2}')`}}></div>
       </div>
 
       {/* Values */}
@@ -967,24 +916,6 @@ const About = () => (
             </div>
             <h3 className="text-xl font-semibold text-gold mb-3">Service</h3>
             <p className="text-gray-300">Your satisfaction is our priority, from first contact through warranty support.</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Service Area */}
-      <div className="mb-20">
-        <h2 className="text-3xl font-bold text-gold mb-8 text-center">Serving Kentucky with Pride</h2>
-        <div className="bg-charcoal-light border border-gold/20 rounded-2xl p-8">
-          <p className="text-gray-300 text-lg text-center mb-6">
-            We're proud to serve homeowners throughout Kentucky, bringing premium siding solutions to communities across the Commonwealth.
-          </p>
-          <div className="text-center">
-            <span className="inline-block bg-gold/10 text-gold px-4 py-2 rounded-lg mr-2 mb-2">Louisville</span>
-            <span className="inline-block bg-gold/10 text-gold px-4 py-2 rounded-lg mr-2 mb-2">Lexington</span>
-            <span className="inline-block bg-gold/10 text-gold px-4 py-2 rounded-lg mr-2 mb-2">Bowling Green</span>
-            <span className="inline-block bg-gold/10 text-gold px-4 py-2 rounded-lg mr-2 mb-2">Owensboro</span>
-            <span className="inline-block bg-gold/10 text-gold px-4 py-2 rounded-lg mr-2 mb-2">Paducah</span>
-            <span className="inline-block bg-gold/10 text-gold px-4 py-2 rounded-lg mr-2 mb-2">Hopkinsville</span>
           </div>
         </div>
       </div>
@@ -1136,38 +1067,6 @@ const ServiceAreas = () => {
           ))}
         </div>
 
-        {/* Service Commitment */}
-        <div className="mb-12">
-          <Card className="bg-charcoal-light border-gold/20">
-            <CardContent className="p-8">
-              <h2 className="text-2xl font-bold text-gold mb-6 text-center">Our Service Commitment</h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Clock className="w-8 h-8 text-charcoal" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-gold mb-2">Timely Service</h3>
-                  <p className="text-gray-300">We respect your time and provide reliable scheduling within our service areas.</p>
-                </div>
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
-                    <MapPin className="w-8 h-8 text-charcoal" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-gold mb-2">Local Expertise</h3>
-                  <p className="text-gray-300">Deep understanding of Kentucky climate and local building requirements.</p>
-                </div>
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Shield className="w-8 h-8 text-charcoal" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-gold mb-2">Full Coverage</h3>
-                  <p className="text-gray-300">Licensed, insured, and committed to quality workmanship in every community we serve.</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
         {/* CTA Section */}
         <div className="text-center">
           <div className="bg-gold/10 border border-gold/20 rounded-2xl p-12">
@@ -1197,8 +1096,14 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/services/hardie-board" element={<HardieBoardPage />} />
+          <Route path="/services/vinyl" element={<VinylPage />} />
+          <Route path="/services/lp-smartside" element={<LPSmartSidePage />} />
+          <Route path="/services/metal" element={<MetalPage />} />
+          <Route path="/services/board-batten" element={<BoardBattenPage />} />
+          <Route path="/services/dutch-lap" element={<DutchLapPage />} />
+          <Route path="/services/straight-lap" element={<StraightLapPage />} />
           <Route path="/gallery" element={<Gallery />} />
-          <Route path="/reviews" element={<Reviews />} />
           <Route path="/about" element={<About />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/service-areas" element={<ServiceAreas />} />
