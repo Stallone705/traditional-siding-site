@@ -684,51 +684,509 @@ const Services = () => {
   );
 };
 
-// Placeholder components for other pages
-const Gallery = () => (
-  <div className="min-h-screen pt-16 bg-charcoal text-white">
-    <div className="container mx-auto px-4 py-20">
-      <h1 className="text-5xl font-bold text-gold mb-8 text-center">Gallery</h1>
-      <p className="text-xl text-gray-300 text-center mb-12">Coming soon - showcase of our finest work</p>
-    </div>
-  </div>
-);
+// Gallery Page Component
+const Gallery = () => {
+  const [selectedFilter, setSelectedFilter] = useState('all');
+  
+  const projects = [
+    {
+      id: 1,
+      title: "Board & Batten Excellence",
+      location: "Nashville, TN",
+      material: "LP SmartSide",
+      style: "Board & Batten",
+      image: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwyfHxob21lJTIwZXh0ZXJpb3J8ZW58MHx8fHwxNzU1MTkyMzYzfDA&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      id: 2,
+      title: "Modern Elegance",
+      location: "Bowling Green, KY",
+      material: "Hardie Board",
+      style: "Straight Lap",
+      image: "https://images.unsplash.com/photo-1628624747186-a941c476b7ef?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHw0fHxob21lJTIwZXh0ZXJpb3J8ZW58MHx8fHwxNzU1MTkyMzYzfDA&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      id: 3,
+      title: "Contemporary Style",
+      location: "Louisville, KY",
+      material: "Vinyl",
+      style: "Dutch Lap",
+      image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBob3VzZXxlbnwwfHx8fDE3NTUxOTIzNjl8MA&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      id: 4,
+      title: "Classic Charm",
+      location: "Lexington, KY",
+      material: "Hardie Board",
+      style: "Board & Batten",
+      image: "https://images.unsplash.com/photo-1503594384566-461fe158e797?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwzfHxob3VzZSUyMGV4dGVyaW9yfGVufDB8fHx8MTc1NTE5MjQzMXww&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      id: 5,
+      title: "Traditional Beauty",
+      location: "Owensboro, KY",
+      material: "LP SmartSide",
+      style: "Straight Lap",
+      image: "https://images.unsplash.com/photo-1591411844637-3ea008cd96de?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHw0fHxob21lJTIwc2lkaW5nfGVufDB8fHx8MTc1NTE5MjQzN3ww&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      id: 6,
+      title: "Modern Sophistication",
+      location: "Paducah, KY",
+      material: "Metal",
+      style: "Straight Lap",
+      image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBob3VzZXxlbnwwfHx8fDE3NTUxOTIzNjl8MA&ixlib=rb-4.1.0&q=85"
+    }
+  ];
 
-const Reviews = () => (
-  <div className="min-h-screen pt-16 bg-charcoal text-white">
-    <div className="container mx-auto px-4 py-20">
-      <h1 className="text-5xl font-bold text-gold mb-8 text-center">Reviews</h1>
-      <p className="text-xl text-gray-300 text-center mb-12">Customer testimonials coming soon</p>
-    </div>
-  </div>
-);
+  const filteredProjects = selectedFilter === 'all' 
+    ? projects 
+    : projects.filter(project => 
+        project.material.toLowerCase().includes(selectedFilter.toLowerCase()) ||
+        project.style.toLowerCase().includes(selectedFilter.toLowerCase())
+      );
 
+  return (
+    <div className="min-h-screen pt-16 bg-charcoal text-white">
+      <div className="container mx-auto px-4 py-20">
+        <div className="text-center mb-16">
+          <h1 className="text-5xl font-bold text-gold mb-4">Project Gallery</h1>
+          <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+            Explore our portfolio of premium siding installations across Kentucky
+          </p>
+        </div>
+
+        {/* Filter Tabs */}
+        <div className="mb-12">
+          <Tabs value={selectedFilter} onValueChange={setSelectedFilter} className="w-full">
+            <TabsList className="grid w-full grid-cols-6 bg-charcoal-light">
+              <TabsTrigger value="all" className="data-[state=active]:bg-gold data-[state=active]:text-charcoal">All</TabsTrigger>
+              <TabsTrigger value="hardie" className="data-[state=active]:bg-gold data-[state=active]:text-charcoal">Hardie Board</TabsTrigger>
+              <TabsTrigger value="vinyl" className="data-[state=active]:bg-gold data-[state=active]:text-charcoal">Vinyl</TabsTrigger>
+              <TabsTrigger value="smartside" className="data-[state=active]:bg-gold data-[state=active]:text-charcoal">LP SmartSide</TabsTrigger>
+              <TabsTrigger value="metal" className="data-[state=active]:bg-gold data-[state=active]:text-charcoal">Metal</TabsTrigger>
+              <TabsTrigger value="board" className="data-[state=active]:bg-gold data-[state=active]:text-charcoal">Board & Batten</TabsTrigger>
+            </TabsList>
+          </Tabs>
+        </div>
+
+        {/* Projects Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+          {filteredProjects.map((project) => (
+            <Card key={project.id} className="bg-charcoal-light border-gold/20 overflow-hidden hover:border-gold/40 transition-all hover:transform hover:scale-105">
+              <div className="h-64 bg-cover bg-center" style={{backgroundImage: `url('${project.image}')`}}></div>
+              <CardContent className="p-6">
+                <h3 className="text-gold font-semibold text-lg mb-2">{project.title}</h3>
+                <div className="flex items-center text-gray-400 text-sm mb-2">
+                  <MapPin className="w-4 h-4 mr-1" />
+                  {project.location}
+                </div>
+                <div className="text-gray-300 text-sm mb-1">Material: {project.material}</div>
+                <div className="text-gray-300 text-sm mb-4">Style: {project.style}</div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {/* CTA Section */}
+        <div className="text-center">
+          <div className="bg-gold/10 border border-gold/20 rounded-2xl p-12">
+            <h2 className="text-3xl font-bold text-gold mb-4">Ready for Your Project?</h2>
+            <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+              Get your free on-site consultation and join our portfolio of satisfied customers
+            </p>
+            <a href={PHONE_LINK}>
+              <Button size="lg" className="bg-gold hover:bg-gold/90 text-charcoal font-bold text-xl px-12 py-6">
+                <Phone className="w-6 h-6 mr-3" />
+                Call {PHONE} Now
+              </Button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Reviews Page Component
+const Reviews = () => {
+  const testimonials = [
+    {
+      id: 1,
+      name: "Sarah M.",
+      location: "Lexington, KY",
+      rating: 5,
+      service: "Hardie Board Installation",
+      review: "Exceptional workmanship and attention to detail. Our Hardie Board siding looks incredible and the installation was flawless. The team was professional, courteous, and cleaned up beautifully each day."
+    },
+    {
+      id: 2,
+      name: "Mike D.",
+      location: "Owensboro, KY",
+      rating: 5,
+      service: "LP SmartSide Installation",
+      review: "Professional team, clean work site, and finished on time. The LP SmartSide transformation exceeded our expectations. Great communication throughout the entire process."
+    },
+    {
+      id: 3,
+      name: "Jennifer L.",
+      location: "Paducah, KY",
+      rating: 5,
+      service: "Board & Batten Style",
+      review: "Outstanding quality and service. The board and batten style looks amazing and has dramatically improved our home's curb appeal. Highly recommend Traditional Siding!"
+    },
+    {
+      id: 4,
+      name: "Robert K.",
+      location: "Bowling Green, KY",
+      rating: 5,
+      service: "Vinyl Siding Replacement",
+      review: "From quote to completion, everything was handled professionally. Our new vinyl siding looks fantastic and the warranty gives us peace of mind. Worth every penny."
+    },
+    {
+      id: 5,
+      name: "Lisa T.",
+      location: "Louisville, KY",
+      rating: 5,
+      service: "Complete Exterior Renovation",
+      review: "Traditional Siding transformed our entire home exterior. The craftsmanship is top-notch and the team went above and beyond our expectations. Five stars!"
+    },
+    {
+      id: 6,
+      name: "David W.",
+      location: "Hopkinsville, KY",
+      rating: 5,
+      service: "Metal Siding Installation",
+      review: "Modern look we wanted with the quality we needed. The metal siding installation was precise and the final result exceeded our architectural vision."
+    }
+  ];
+
+  return (
+    <div className="min-h-screen pt-16 bg-charcoal text-white">
+      <div className="container mx-auto px-4 py-20">
+        <div className="text-center mb-16">
+          <h1 className="text-5xl font-bold text-gold mb-4">Customer Reviews</h1>
+          <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+            See what our satisfied customers have to say about Traditional Siding
+          </p>
+        </div>
+
+        {/* Reviews Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+          {testimonials.map((testimonial) => (
+            <Card key={testimonial.id} className="bg-charcoal-light border-gold/20">
+              <CardContent className="p-8">
+                <div className="flex mb-4">
+                  {[...Array(testimonial.rating)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 text-gold fill-current" />
+                  ))}
+                </div>
+                <p className="text-gray-300 mb-6 text-lg leading-relaxed">"{testimonial.review}"</p>
+                <div className="border-t border-gold/20 pt-4">
+                  <div className="text-gold font-semibold text-lg">{testimonial.name}</div>
+                  <div className="text-gray-400 text-sm flex items-center">
+                    <MapPin className="w-4 h-4 mr-1" />
+                    {testimonial.location}
+                  </div>
+                  <div className="text-tan text-sm mt-1">{testimonial.service}</div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {/* CTA Section */}
+        <div className="text-center">
+          <div className="bg-gold/10 border border-gold/20 rounded-2xl p-12">
+            <h2 className="text-3xl font-bold text-gold mb-4">Join Our Satisfied Customers</h2>
+            <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+              Experience the Traditional Siding difference - premium materials, expert installation, exceptional service
+            </p>
+            <a href={PHONE_LINK}>
+              <Button size="lg" className="bg-gold hover:bg-gold/90 text-charcoal font-bold text-xl px-12 py-6">
+                <Phone className="w-6 h-6 mr-3" />
+                Call {PHONE} for Your Quote
+              </Button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// About Page Component
 const About = () => (
   <div className="min-h-screen pt-16 bg-charcoal text-white">
     <div className="container mx-auto px-4 py-20">
-      <h1 className="text-5xl font-bold text-gold mb-8 text-center">About</h1>
-      <p className="text-xl text-gray-300 text-center mb-12">Our story and values coming soon</p>
+      <div className="text-center mb-16">
+        <h1 className="text-5xl font-bold text-gold mb-4">About Traditional Siding</h1>
+        <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+          Where Style Meets Strength - Your trusted partner in premium siding solutions
+        </p>
+      </div>
+
+      {/* Company Story */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20">
+        <div>
+          <h2 className="text-3xl font-bold text-gold mb-6">Our Story</h2>
+          <p className="text-gray-300 mb-6 text-lg leading-relaxed">
+            Traditional Siding LLC was founded on the belief that every home deserves the perfect blend of beauty and protection. We specialize in premium siding installation with an unwavering commitment to craftsmanship, quality materials, and exceptional customer service.
+          </p>
+          <p className="text-gray-300 mb-6 text-lg leading-relaxed">
+            Our team brings decades of combined experience in the siding industry, working exclusively with top-tier materials from trusted manufacturers like James Hardie, LP Building Solutions, and leading vinyl and metal siding producers.
+          </p>
+          <p className="text-gray-300 text-lg leading-relaxed">
+            Every project we undertake reflects our core values: precision, integrity, and the pursuit of excellence. From initial consultation to final cleanup, we treat your home with the respect and care we'd give our own.
+          </p>
+        </div>
+        <div className="h-96 bg-cover bg-center rounded-lg" style={{backgroundImage: `url('https://images.unsplash.com/photo-1628624747186-a941c476b7ef?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHw0fHxob21lJTIwZXh0ZXJpb3J8ZW58MHx8fHwxNzU1MTkyMzYzfDA&ixlib=rb-4.1.0&q=85')`}}></div>
+      </div>
+
+      {/* Values */}
+      <div className="mb-20">
+        <h2 className="text-3xl font-bold text-gold mb-12 text-center">Our Values</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="text-center">
+            <div className="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+              <Award className="w-8 h-8 text-charcoal" />
+            </div>
+            <h3 className="text-xl font-semibold text-gold mb-3">Excellence</h3>
+            <p className="text-gray-300">We strive for perfection in every detail, from material selection to final installation.</p>
+          </div>
+          <div className="text-center">
+            <div className="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+              <Shield className="w-8 h-8 text-charcoal" />
+            </div>
+            <h3 className="text-xl font-semibold text-gold mb-3">Integrity</h3>
+            <p className="text-gray-300">Honest communication, fair pricing, and reliable service you can count on.</p>
+          </div>
+          <div className="text-center">
+            <div className="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+              <Users className="w-8 h-8 text-charcoal" />
+            </div>
+            <h3 className="text-xl font-semibold text-gold mb-3">Service</h3>
+            <p className="text-gray-300">Your satisfaction is our priority, from first contact through warranty support.</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Service Area */}
+      <div className="mb-20">
+        <h2 className="text-3xl font-bold text-gold mb-8 text-center">Serving Kentucky with Pride</h2>
+        <div className="bg-charcoal-light border border-gold/20 rounded-2xl p-8">
+          <p className="text-gray-300 text-lg text-center mb-6">
+            We're proud to serve homeowners throughout Kentucky, bringing premium siding solutions to communities across the Commonwealth.
+          </p>
+          <div className="text-center">
+            <span className="inline-block bg-gold/10 text-gold px-4 py-2 rounded-lg mr-2 mb-2">Louisville</span>
+            <span className="inline-block bg-gold/10 text-gold px-4 py-2 rounded-lg mr-2 mb-2">Lexington</span>
+            <span className="inline-block bg-gold/10 text-gold px-4 py-2 rounded-lg mr-2 mb-2">Bowling Green</span>
+            <span className="inline-block bg-gold/10 text-gold px-4 py-2 rounded-lg mr-2 mb-2">Owensboro</span>
+            <span className="inline-block bg-gold/10 text-gold px-4 py-2 rounded-lg mr-2 mb-2">Paducah</span>
+            <span className="inline-block bg-gold/10 text-gold px-4 py-2 rounded-lg mr-2 mb-2">Hopkinsville</span>
+          </div>
+        </div>
+      </div>
+
+      {/* CTA */}
+      <div className="text-center">
+        <div className="bg-gold/10 border border-gold/20 rounded-2xl p-12">
+          <h2 className="text-3xl font-bold text-gold mb-4">Ready to Work Together?</h2>
+          <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+            Let's discuss your siding project and how we can bring your vision to life
+          </p>
+          <a href={PHONE_LINK}>
+            <Button size="lg" className="bg-gold hover:bg-gold/90 text-charcoal font-bold text-xl px-12 py-6">
+              <Phone className="w-6 h-6 mr-3" />
+              Call {PHONE} Today
+            </Button>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 );
 
-const FAQ = () => (
-  <div className="min-h-screen pt-16 bg-charcoal text-white">
-    <div className="container mx-auto px-4 py-20">
-      <h1 className="text-5xl font-bold text-gold mb-8 text-center">FAQ</h1>
-      <p className="text-xl text-gray-300 text-center mb-12">Frequently asked questions coming soon</p>
-    </div>
-  </div>
-);
+// FAQ Page Component
+const FAQ = () => {
+  const faqs = [
+    {
+      question: "How long does a typical siding installation take?",
+      answer: "Most residential siding projects take 3-7 days depending on the size of your home and complexity of the design. Weather conditions can affect timing, but we'll keep you informed throughout the process."
+    },
+    {
+      question: "What warranties do you offer?",
+      answer: "We provide comprehensive warranty coverage including manufacturer warranties (up to 30 years for Hardie Board) plus our own workmanship guarantee. All warranty details will be clearly outlined in your contract."
+    },
+    {
+      question: "Do you handle insurance claims?",
+      answer: "Yes, we work with insurance companies regularly for storm damage and other covered events. We can help document damage and work directly with your adjuster to ensure proper coverage."
+    },
+    {
+      question: "What's the difference between Hardie Board and vinyl siding?",
+      answer: "Hardie Board (fiber cement) offers superior durability, fire resistance, and longevity but requires occasional painting. Vinyl is more cost-effective, never needs painting, but may not last as long in extreme weather."
+    },
+    {
+      question: "How do I maintain my new siding?",
+      answer: "Maintenance varies by material. Vinyl requires occasional cleaning with soap and water. Hardie Board may need repainting every 10-15 years. LP SmartSide is similar to Hardie Board. We provide detailed maintenance guides for each material."
+    },
+    {
+      question: "Can you install siding in winter?",
+      answer: "Yes, we install siding year-round when weather permits. We monitor conditions carefully and will reschedule if temperatures or weather conditions aren't suitable for proper installation."
+    },
+    {
+      question: "Do you provide free estimates?",
+      answer: "Absolutely! We provide free, detailed on-site estimates. During the consultation, we'll assess your home, discuss material options, and provide a comprehensive quote with no obligation."
+    },
+    {
+      question: "Are you licensed and insured?",
+      answer: "Yes, Traditional Siding LLC is fully licensed, bonded, and insured. We carry comprehensive liability insurance and workers' compensation coverage for your protection and peace of mind."
+    }
+  ];
 
-const ServiceAreas = () => (
-  <div className="min-h-screen pt-16 bg-charcoal text-white">
-    <div className="container mx-auto px-4 py-20">
-      <h1 className="text-5xl font-bold text-gold mb-8 text-center">Service Areas</h1>
-      <p className="text-xl text-gray-300 text-center mb-12">Areas we serve coming soon</p>
+  return (
+    <div className="min-h-screen pt-16 bg-charcoal text-white">
+      <div className="container mx-auto px-4 py-20">
+        <div className="text-center mb-16">
+          <h1 className="text-5xl font-bold text-gold mb-4">Frequently Asked Questions</h1>
+          <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+            Get answers to common questions about our siding services and installation process
+          </p>
+        </div>
+
+        {/* FAQ Accordion */}
+        <div className="max-w-4xl mx-auto mb-12">
+          {faqs.map((faq, index) => (
+            <Card key={index} className="bg-charcoal-light border-gold/20 mb-4">
+              <CardContent className="p-6">
+                <h3 className="text-gold font-semibold text-lg mb-3">{faq.question}</h3>
+                <p className="text-gray-300 leading-relaxed">{faq.answer}</p>
+                <div className="mt-4 pt-4 border-t border-gold/20">
+                  <a href={PHONE_LINK} className="text-gold hover:text-gold/80 transition-colors">
+                    Call {PHONE} for more details →
+                  </a>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {/* CTA Section */}
+        <div className="text-center">
+          <div className="bg-gold/10 border border-gold/20 rounded-2xl p-12">
+            <h2 className="text-3xl font-bold text-gold mb-4">Still Have Questions?</h2>
+            <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+              Our experienced team is ready to answer any questions about your siding project
+            </p>
+            <a href={PHONE_LINK}>
+              <Button size="lg" className="bg-gold hover:bg-gold/90 text-charcoal font-bold text-xl px-12 py-6">
+                <Phone className="w-6 h-6 mr-3" />
+                Call {PHONE} Now
+              </Button>
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-);
+  );
+};
+
+// Service Areas Page Component
+const ServiceAreas = () => {
+  const serviceAreas = [
+    { city: "Louisville", description: "Metro Louisville and surrounding Jefferson County" },
+    { city: "Lexington", description: "Lexington-Fayette County and surrounding areas" },
+    { city: "Bowling Green", description: "Warren County and south-central Kentucky" },
+    { city: "Owensboro", description: "Daviess County and western Kentucky region" },
+    { city: "Paducah", description: "McCracken County and western Kentucky" },
+    { city: "Hopkinsville", description: "Christian County and surrounding areas" },
+    { city: "Elizabethtown", description: "Hardin County and central Kentucky" },
+    { city: "Henderson", description: "Henderson County and Ohio River region" }
+  ];
+
+  return (
+    <div className="min-h-screen pt-16 bg-charcoal text-white">
+      <div className="container mx-auto px-4 py-20">
+        <div className="text-center mb-16">
+          <h1 className="text-5xl font-bold text-gold mb-4">Service Areas</h1>
+          <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+            Proudly serving homeowners throughout Kentucky with premium siding installation
+          </p>
+        </div>
+
+        {/* Service Areas Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+          {serviceAreas.map((area, index) => (
+            <Card key={index} className="bg-charcoal-light border-gold/20 hover:border-gold/40 transition-all">
+              <CardContent className="p-6 text-center">
+                <div className="w-12 h-12 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                  <MapPin className="w-6 h-6 text-charcoal" />
+                </div>
+                <h3 className="text-xl font-bold text-gold mb-2">{area.city}</h3>
+                <p className="text-gray-300 mb-4">{area.description}</p>
+                <a href={PHONE_LINK}>
+                  <Button variant="outline" className="border-gold text-gold hover:bg-gold hover:text-charcoal">
+                    <Phone className="w-4 h-4 mr-2" />
+                    Call {PHONE}
+                  </Button>
+                </a>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {/* Service Commitment */}
+        <div className="mb-12">
+          <Card className="bg-charcoal-light border-gold/20">
+            <CardContent className="p-8">
+              <h2 className="text-2xl font-bold text-gold mb-6 text-center">Our Service Commitment</h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="text-center">
+                  <div className="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Clock className="w-8 h-8 text-charcoal" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-gold mb-2">Timely Service</h3>
+                  <p className="text-gray-300">We respect your time and provide reliable scheduling within our service areas.</p>
+                </div>
+                <div className="text-center">
+                  <div className="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                    <MapPin className="w-8 h-8 text-charcoal" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-gold mb-2">Local Expertise</h3>
+                  <p className="text-gray-300">Deep understanding of Kentucky climate and local building requirements.</p>
+                </div>
+                <div className="text-center">
+                  <div className="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Shield className="w-8 h-8 text-charcoal" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-gold mb-2">Full Coverage</h3>
+                  <p className="text-gray-300">Licensed, insured, and committed to quality workmanship in every community we serve.</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* CTA Section */}
+        <div className="text-center">
+          <div className="bg-gold/10 border border-gold/20 rounded-2xl p-12">
+            <h2 className="text-3xl font-bold text-gold mb-4">Ready to Get Started?</h2>
+            <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+              Contact us today for your free on-site consultation anywhere in our Kentucky service area
+            </p>
+            <a href={PHONE_LINK}>
+              <Button size="lg" className="bg-gold hover:bg-gold/90 text-charcoal font-bold text-xl px-12 py-6">
+                <Phone className="w-6 h-6 mr-3" />
+                Call {PHONE} for Free Quote
+              </Button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 // Main App Component
 function App() {
